@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التحقق من الكوبون - كرزة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white flex flex-col items-center justify-center min-h-screen">
+
+  <!-- الشعار -->
+  <img src="logo.png" alt="شعار كرزة" class="w-32 mb-6">
+
+  <!-- العنوان -->
+  <h1 class="text-2xl font-bold text-[#871813] mb-4">تحقق من الكوبون</h1>
+  
+  <!-- خانة الإدخال -->
+  <input id="couponInput" type="text" placeholder="ادخل الكوبون"
+    class="border-2 border-[#871813] rounded-xl p-3 w-64 text-center mb-4 focus:outline-none focus:ring-2 focus:ring-[#871813]">
+
+  <!-- زر التحقق -->
+  <button onclick="checkCoupon()" 
+    class="bg-[#871813] text-white px-6 py-2 rounded-xl shadow-lg hover:opacity-90 transition">
+    تحقق
+  </button>
+
+  <!-- النتيجة -->
+  <p id="result" class="mt-4 text-lg font-medium"></p>
+
+  <!-- ربط ملف الكوبونات -->
+  <script src="coupons.js"></script>
+  <script>
+    function checkCoupon() {
+      const code = document.getElementById("couponInput").value.trim();
+      const result = document.getElementById("result");
+      
+      if (coupons[code]) {
+        result.innerHTML = "🎉 مبروك! " + coupons[code];
+        result.style.color = "#871813";
+      } else {
+        result.innerHTML = "❌ الكوبون غير صحيح";
+        result.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>
